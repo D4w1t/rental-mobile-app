@@ -1,0 +1,95 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@import "nativewind/theme";
+
+@theme {
+  --color-brand-yellow: #ffc629;
+  --color-brand-lavender: #c9b4ff;
+  --color-ink: #0b0b1a;
+  --color-ink-secondary: #6b7280;
+  --color-ink-muted: #616b7b;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f5f7;
+  --color-divider: #e5e7eb;
+  --color-glass: rgba(255, 255, 255, 0.7);
+
+  --color-focus: #8768ef;
+  --color-surface-focused: #f3f2fd;
+  --color-policy-surface: #eeedfe;
+  --color-policy-icon-surface: #e6e3fd;
+  --color-policy-ink: #5426ea;
+  --color-segment-active: #1e2129;
+
+  --color-success-surface: #dff1e9;
+  --color-success-ink: #07563c;
+  --color-success-icon: #13844b;
+  --color-error-surface: #fde1ea;
+  --color-error-ink: #aa1c39;
+  --color-error-icon: #e23242;
+  --color-favorite-surface: #fef6de;
+  --color-new-surface: #e8f8f1;
+  --color-discount-surface: #ffe9f0;
+  --color-superhost-surface: #e9eefe;
+  --color-superhost-ink: #1d42a6;
+  --color-board: #eef2f6;
+  --color-board-panel: #f8f9fb;
+
+  --font-jakarta-regular: "PlusJakartaSans-Regular", sans-serif;
+  --font-jakarta-medium: "PlusJakartaSans-Medium", sans-serif;
+  --font-jakarta-bold: "PlusJakartaSans-Bold", sans-serif;
+
+  /* NativeWind resolves variable line heights as font-size multipliers. */
+  --text-display: 56px;
+  --text-display--line-height: 1;
+  --text-display-wide: 64px;
+  --text-display-wide--line-height: 1;
+  --text-heading: 28px;
+  --text-heading--line-height: 1.214285714;
+  --text-heading-wide: 32px;
+  --text-heading-wide--line-height: 1.1875;
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-caption: 14px;
+  --text-caption--line-height: 1.428571429;
+  --text-button: 17px;
+  --text-button--line-height: 1.411764706;
+  --text-card-title: 18px;
+  --text-card-title--line-height: 1.222222222;
+  --text-price: 20px;
+  --text-price--line-height: 1.2;
+  --text-supporting: 12px;
+  --text-supporting--line-height: 1.333333333;
+  --tracking-display: -0.04em;
+  --tracking-heading: -0.025em;
+
+  --spacing: 4px;
+  --spacing-touch: 44px;
+  --spacing-control: 56px;
+  --spacing-row: 52px;
+  --spacing-listing-photo: 156px;
+  --spacing-board: 1536px;
+  --radius-inset: 12px;
+  --radius-control: 16px;
+  --radius-panel: 20px;
+  --radius-pill: 9999px;
+  --shadow-glass: 0 6px 20px rgba(117, 129, 168, 0.22);
+  --shadow-glass-active: 0 0 16px rgba(255, 198, 41, 0.42);
+  --blur-glass: 18px;
+  --breakpoint-board: 85rem;
+}
+
+@utility press-feedback {
+  @apply active:opacity-75 web:focus-visible:border-focus;
+}
+
+@utility glass-sheen {
+  background-image: linear-gradient(
+    115deg,
+    var(--color-superhost-surface),
+    var(--color-surface),
+    var(--color-policy-surface),
+    var(--color-surface)
+  );
+}

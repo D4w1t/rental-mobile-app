@@ -22,6 +22,13 @@ npx eas-cli@latest <cmd>    # EAS builds, submits, and updates (use instead of b
 - Routes live in `src/app/`: every file is a screen and `_layout.tsx` files define navigators. API routes are `src/app/api/*+api.ts`. Keep components, hooks, and utils outside `src/app/`.
 - `ios/` and `android/` are generated. Never create or edit them by hand; configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, switch to a development build (`npx expo run:ios`).
+- Styling uses NativeWind `5.0.0-rc.0` with `react-native-css` `3.1.0-rc.0`. Pin `tailwindcss` and `@tailwindcss/postcss` at `4.1.12` and keep `lightningcss` at `1.30.1` in both `devDependencies` and npm `overrides`. [NativeWind v5 setup](https://www.nativewind.dev/v5/getting-started/installation)
+- Import root `global.css` once in `src/app/_layout.tsx`. Keep Tailwind utilities outside a CSS layer so they take precedence over React Native Web defaults. Configure Tailwind in `postcss.config.mjs` and wrap Expo's Metro config with `withNativewind`.
+- Define BNB's palette, typography, spacing, radii and surface styles in `global.css`. Use the primitives in `src/components/ui/` for shared text, controls and cards.
+- Keep NativeWind font sizes in px and set `--text-*--line-height` tokens to unitless ratios of line height to font size. For 16 px body text with a 24 px line height, use `1.5` so native and web resolve the same height.
+- Use `assets/brand/bnb-wordmark.png` for the BNB wordmark.
+- Load the bundled Plus Jakarta Sans Regular, Medium and Bold faces with `expo-font` in the root layout. Use Lucide React Native's per-icon imports and `AppIcon` for token-based size and color. Lucide uses the SDK-matched `react-native-svg` module bundled with Expo Go.
+- The welcome route links to `/design-system` in development. Expo Router loads web routes eagerly so the initial web response includes the root stylesheet.
 
 ## Who owns what
 
