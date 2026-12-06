@@ -3,6 +3,7 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
+import { MockAuthFlow } from "@/components/auth/mock-auth-flow";
 import { AppFontsLoaded } from "@/components/ui/app-text";
 
 import "../../global.css";
@@ -32,11 +33,17 @@ export default function RootLayout() {
 
   return (
     <AppFontsLoaded value={loaded}>
-      <Stack>
-        <Stack.Protected guard={__DEV__}>
-          <Stack.Screen name="design-system" options={{ title: "Design system" }} />
-        </Stack.Protected>
-      </Stack>
+      <MockAuthFlow>
+        <Stack>
+          <Stack.Screen name="index" options={{ headerShown: false, title: "BNB" }} />
+          <Stack.Screen name="sign-in" options={{ headerShown: false, title: "Sign in" }} />
+          <Stack.Screen name="sign-up" options={{ headerShown: false, title: "Create your account" }} />
+          <Stack.Screen name="verify-email" options={{ headerShown: false, title: "Verify your email" }} />
+          <Stack.Protected guard={__DEV__}>
+            <Stack.Screen name="design-system" options={{ title: "Design system" }} />
+          </Stack.Protected>
+        </Stack>
+      </MockAuthFlow>
     </AppFontsLoaded>
   );
 }

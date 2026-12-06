@@ -35,6 +35,17 @@
   --color-superhost-ink: #1d42a6;
   --color-board: #eef2f6;
   --color-board-panel: #f8f9fb;
+  --color-onboarding-action: #ffab03;
+  --color-onboarding-progress: #ad93ef;
+  --color-onboarding-track: #efeff3;
+  --color-onboarding-sky: #e7dce3;
+  --color-onboarding-scrim: rgba(248, 238, 241, 0.74);
+  --color-onboarding-location: rgba(32, 28, 23, 0.7);
+  --color-onboarding-location-ring: rgba(255, 255, 255, 0.55);
+  --color-auth-surface: #fafafa;
+  --color-auth-field: #f2f2f2;
+  --color-auth-action: #fbbf53;
+  --color-auth-divider: #d6d8df;
 
   --font-jakarta-regular: "PlusJakartaSans-Regular", sans-serif;
   --font-jakarta-medium: "PlusJakartaSans-Medium", sans-serif;
@@ -61,6 +72,14 @@
   --text-price--line-height: 1.2;
   --text-supporting: 12px;
   --text-supporting--line-height: 1.333333333;
+  --text-onboarding-title: 40px;
+  --text-onboarding-title--line-height: 1;
+  --text-onboarding-body: 16px;
+  --text-onboarding-body--line-height: 1.25;
+  --text-auth-intro: 16px;
+  --text-auth-intro--line-height: 1.375;
+  --text-auth-input: 13px;
+  --text-auth-input--line-height: 1.38;
   --tracking-display: -0.04em;
   --tracking-heading: -0.025em;
 
@@ -70,6 +89,12 @@
   --spacing-row: 52px;
   --spacing-listing-photo: 156px;
   --spacing-board: 1536px;
+  --spacing-onboarding-width: 480px;
+  --spacing-onboarding-hero: 320px;
+  --spacing-onboarding-curve: 64px;
+  --spacing-onboarding-copy: 150px;
+  --spacing-onboarding-scrim: 156px;
+  --spacing-auth-intro: 280px;
   --radius-inset: 12px;
   --radius-control: 16px;
   --radius-panel: 20px;
@@ -91,5 +116,13 @@
     var(--color-surface),
     var(--color-policy-surface),
     var(--color-surface)
+  );
+}
+
+@utility onboarding-header-scrim {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-onboarding-scrim),
+    transparent
   );
 }

@@ -8,12 +8,16 @@ import { AppText } from "./app-text";
 const buttonVariants = {
   primary: "border-transparent bg-brand-yellow",
   secondary: "border-divider bg-surface",
+  onboarding: "border-transparent bg-onboarding-action",
+  auth: "border-transparent bg-auth-action",
+  authProvider: "border-auth-divider bg-surface",
 };
 
 const buttonSizes = {
   sm: "min-h-12 px-4",
   md: "min-h-control px-5",
   lg: "min-h-16 px-6",
+  auth: "min-h-row px-5",
 };
 
 type ButtonProps = Omit<PressableProps, "children"> & {
@@ -36,6 +40,9 @@ export function Button({
   className = "",
   ...props
 }: ButtonProps) {
+  const isAuthProvider = variant === "authProvider";
+  const labelVariant = isAuthProvider ? "caption" : variant === "auth" ? "authAction" : "button";
+
   return (
     <Pressable
       {...props}
@@ -46,9 +53,12 @@ export function Button({
       className={`flex-row items-center gap-3 rounded-pill border py-2 press-feedback ${buttonVariants[variant]} ${buttonSizes[size]} ${disabled ? "opacity-50" : ""} ${className}`}
     >
       {trailing && <View className="size-6 shrink-0" />}
-      <View className="flex-1 flex-row items-center justify-center gap-3">
+      <View className={`flex-1 flex-row items-center justify-center ${isAuthProvider ? "gap-7" : "gap-3"}`}>
         {busy ? <ActivityIndicator size="small" /> : leading}
-        <AppText variant="button" className="shrink text-center">
+        <AppText
+          variant={labelVariant}
+          className={isAuthProvider ? "min-w-36 shrink text-left" : "shrink text-center"}
+        >
           {label}
         </AppText>
       </View>
@@ -61,6 +71,7 @@ const iconButtonVariants = {
   muted: "border-divider bg-surface-muted",
   surface: "border-divider bg-surface",
   plain: "border-transparent",
+  auth: "border-divider bg-auth-surface",
 };
 
 const iconButtonSizes = {

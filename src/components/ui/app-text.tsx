@@ -12,6 +12,11 @@ const textStyles = {
   cardTitle: ["text-card-title tracking-heading", "bold"],
   price: ["text-price", "bold"],
   supporting: ["text-supporting", "regular"],
+  onboardingTitle: ["text-onboarding-title tracking-heading", "bold"],
+  onboardingBody: ["text-onboarding-body", "regular"],
+  authTitle: ["text-onboarding-title tracking-display", "bold"],
+  authIntro: ["text-auth-intro", "regular"],
+  authAction: ["text-button", "bold"],
 } as const;
 
 const brandFaces = {

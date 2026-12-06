@@ -8,7 +8,7 @@ This file is the project's memory: it holds every decision that is still true. P
 
 ~~~bash
 npx expo install <package>  # ALWAYS use instead of npm install: resolves SDK-compatible versions
-npx expo start              # dev server (press i for the iOS simulator)
+npx expo start              # dev server (press a to open the connected Android phone)
 npx expo lint               # lint
 npx tsc --noEmit            # type check
 npx expo-doctor             # diagnose dependency and config issues
@@ -28,13 +28,14 @@ npx eas-cli@latest <cmd>    # EAS builds, submits, and updates (use instead of b
 - Keep NativeWind font sizes in px and set `--text-*--line-height` tokens to unitless ratios of line height to font size. For 16 px body text with a 24 px line height, use `1.5` so native and web resolve the same height.
 - Use `assets/brand/bnb-wordmark.png` for the BNB wordmark.
 - Load the bundled Plus Jakarta Sans Regular, Medium and Bold faces with `expo-font` in the root layout. Use Lucide React Native's per-icon imports and `AppIcon` for token-based size and color. Lucide uses the SDK-matched `react-native-svg` module bundled with Expo Go.
-- The welcome route links to `/design-system` in development. Expo Router loads web routes eagerly so the initial web response includes the root stylesheet.
+- The root route is the signed-out onboarding entry. Its development-only footer links to `/design-system`. Expo Router loads web routes eagerly so the initial web response includes the root stylesheet.
 
 ## Who owns what
 
 Each tool has one job. Ask before moving a responsibility to a different tool.
 
 - **Auth:** Clerk is the source of truth. The app keeps its own custom auth screens. Set Clerk up through the Clerk CLI and use the Clerk MCP for current Expo patterns.
+  - Get started opens `/sign-up`, Skip opens `/sign-in`, and Continue with Google opens `/sign-in?provider=google`. Sign-up opens `/verify-email` with the pending email held in memory and demo code `123456`. Email, Google, and Apple sign-in show local confirmations. Show onboarding whenever the guest is signed out, including after skipping or viewing all slides.
 - **Content:** Sanity (properties, hosts, policies, house rules). Studio is a standalone app in `studio/`. Schema deploys and content changes go through the Sanity MCP, and generated property copy uses Agent Actions.
 - **Exact constraints** (price, guests, type, amenities, pets, place): GROQ filters, with values always passed as params.
 - **Soft intent** (quiet, cozy, secluded): Dataset Embeddings via `text::semanticSimilarity()` inside `score()`.
@@ -78,7 +79,7 @@ Designs are attached in the chat. Screens must match them exactly: layout, spaci
 - Icons, fonts, and brand images come from `assets/` or the chosen icon library, never recreated from a screenshot. Sample property photos may be remote placeholder images. If an asset is missing, use a marked placeholder and list it.
 - Map every color, font, spacing value, and radius to a design-system token. List values with no token in the plan as proposed new tokens instead of hardcoding them. When creating the design system itself, derive the tokens from the designs.
 - UI plans describe the design (elements, states, tokens, assets) well enough to build without the image. If building in a new session, ask for the design to be attached again.
-- After building, open the screen in the iOS simulator (deep link with `xcrun simctl openurl booted <url>` when it isn't the first screen; the scheme is in `app.json`), take a screenshot (`xcrun simctl io booted screenshot <path>`), and compare it with the design. List every difference, fix, and repeat. Report which values were estimated from an image.
+- After building, open the screen on the connected Android phone over ADB. On Windows, ADB is at `C:/platform-tools/adb.exe` if it is outside `PATH`. Capture with `adb shell screencap -p /data/local/tmp/bnb-screen.png`, copy with `adb pull /data/local/tmp/bnb-screen.png <path>`, and open the PNG. Use the native screenshot for the design comparison. List every difference, fix, and repeat. Report which values were estimated from an image.
 
 ## Reporting
 
