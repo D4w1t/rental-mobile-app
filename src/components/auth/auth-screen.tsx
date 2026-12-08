@@ -4,7 +4,7 @@ import { StatusBar } from "expo-status-bar";
 import ArrowRight from "lucide-react-native/icons/arrow-right";
 import ChevronLeft from "lucide-react-native/icons/chevron-left";
 import { styled } from "nativewind";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -18,8 +18,8 @@ type AuthScreenProps = {
   title: string;
   description: string;
   children: ReactNode;
-  backFallback?: "/" | "/sign-up";
-  onBack?: () => void;
+  backFallback?: "/" | "/sign-up" | "/sign-in";
+  backDisabled?: boolean;
 };
 
 export function AuthScreen({
@@ -27,7 +27,7 @@ export function AuthScreen({
   description,
   children,
   backFallback = "/",
-  onBack,
+  backDisabled,
 }: AuthScreenProps) {
   const router = useRouter();
 
@@ -62,7 +62,8 @@ export function AuthScreen({
                   icon={ChevronLeft}
                   size="sm"
                   variant="auth"
-                  onPress={onBack ?? goBack}
+                  disabled={backDisabled}
+                  onPress={goBack}
                 />
                 <View className="h-8 w-19 shrink-0">
                   <Image
@@ -90,30 +91,17 @@ export function AuthScreen({
   );
 }
 
-export function AuthAction({ label, onPress }: { label: string; onPress: () => void }) {
+type AuthActionProps = Pick<ComponentProps<typeof Button>, "label" | "onPress" | "busy" | "disabled">;
+
+export function AuthAction(props: AuthActionProps) {
   return (
     <Button
-      label={label}
+      {...props}
       variant="auth"
       size="auth"
       className="-mx-0.5"
       trailing={<AppIcon icon={ArrowRight} />}
-      onPress={onPress}
     />
-  );
-}
-
-export function AuthConfirmation({ title, description }: { title: string; description: string }) {
-  const router = useRouter();
-
-  function returnToOnboarding() {
-    router.dismissTo("/");
-  }
-
-  return (
-    <AuthScreen title={title} description={description} onBack={returnToOnboarding}>
-      <AuthAction label="Back to onboarding" onPress={returnToOnboarding} />
-    </AuthScreen>
   );
 }
 

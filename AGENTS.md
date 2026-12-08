@@ -34,8 +34,10 @@ npx eas-cli@latest <cmd>    # EAS builds, submits, and updates (use instead of b
 
 Each tool has one job. Ask before moving a responsibility to a different tool.
 
-- **Auth:** Clerk is the source of truth. The app keeps its own custom auth screens. Set Clerk up through the Clerk CLI and use the Clerk MCP for current Expo patterns.
-  - Get started opens `/sign-up`, Skip opens `/sign-in`, and Continue with Google opens `/sign-in?provider=google`. Sign-up opens `/verify-email` with the pending email held in memory and demo code `123456`. Email, Google, and Apple sign-in show local confirmations. Show onboarding whenever the guest is signed out, including after skipping or viewing all slides.
+- **Auth:** Clerk is the source of truth. The existing development application is named Lumina in Clerk. Use the Clerk CLI for project setup and the Clerk MCP for instance settings and current Expo patterns. Keep BNB’s custom auth screens.
+  - Get started opens `/sign-up` and Skip opens `/sign-in`. Email sign-up requires a name, email, and a password of at least eight characters in both the form and Clerk. Sign-in supports password or email code. `/verify-email` uses Clerk codes for sign-up, email-code sign-in, and new-device email challenges.
+  - Continue with Google starts Clerk browser sign-in from onboarding. The auth forms offer both Google and Apple. Browser sign-in returns through `/sso-callback` on web, `bnb://sso-callback` in a native BNB build, or an `exp://` or `exps://` callback derived from the current Expo Go connection. Register the exact Expo Go callback in Lumina when the Metro address changes.
+  - Clerk restores sessions with its Expo token cache on native and its browser session on web. The root route opens onboarding when signed out and `/account` when signed in. Expo Router protects the signed-in route group. Sign out returns to onboarding.
 - **Content:** Sanity (properties, hosts, policies, house rules). Studio is a standalone app in `studio/`. Schema deploys and content changes go through the Sanity MCP, and generated property copy uses Agent Actions.
 - **Exact constraints** (price, guests, type, amenities, pets, place): GROQ filters, with values always passed as params.
 - **Soft intent** (quiet, cozy, secluded): Dataset Embeddings via `text::semanticSimilarity()` inside `score()`.

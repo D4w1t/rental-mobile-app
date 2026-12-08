@@ -17,9 +17,12 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 
+import { getAuthError } from "@/components/auth/auth-flow";
+import { useSocialSignIn } from "@/components/auth/use-social-sign-in";
 import { AppIcon } from "@/components/ui/app-icon";
 import { AppText } from "@/components/ui/app-text";
 import { Button } from "@/components/ui/button";
+import { InlineAlert } from "@/components/ui/inline-alert";
 
 const slides = [
   {
@@ -77,11 +80,15 @@ function SlidePhoto({ slide }: { slide: (typeof slides)[number] }) {
 
 export function OnboardingScreen() {
   const { top, right, bottom, left } = useSafeAreaInsets();
+  const signInWith = useSocialSignIn();
+  const signInInProgress = useRef(false);
   const pager = useRef<ComponentRef<typeof ScrollView>>(null);
   const currentIndex = useRef(0);
   const [viewportHeight, setViewportHeight] = useState(0);
   const [pageWidth, setPageWidth] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [signingIn, setSigningIn] = useState(false);
+  const [signInError, setSignInError] = useState<string>();
   const activeSlide = slides[activeIndex];
 
   useEffect(() => {
@@ -110,6 +117,22 @@ export function OnboardingScreen() {
   function selectSlide(index: number) {
     setCurrentSlide(index);
     pager.current?.scrollTo({ x: pageWidth * index, animated: false });
+  }
+
+  async function continueWithGoogle() {
+    if (signInInProgress.current) return;
+
+    signInInProgress.current = true;
+    setSigningIn(true);
+    setSignInError(undefined);
+    try {
+      setSignInError(await signInWith("oauth_google"));
+    } catch (error) {
+      setSignInError(getAuthError(error, "Couldn’t sign in with Google. Try again."));
+    } finally {
+      signInInProgress.current = false;
+      setSigningIn(false);
+    }
   }
 
   return (
@@ -237,23 +260,24 @@ export function OnboardingScreen() {
                   trailing={<AppIcon icon={ArrowRight} />}
                 />
               </Link>
-              <Link href={{ pathname: "/sign-in", params: { provider: "google" } }} asChild>
-                <Button
-                  label="Continue with Google"
-                  variant="secondary"
-                  size="sm"
-                  leading={
-                    <View className="size-6 shrink-0">
-                      <Image
-                        source={require("@/assets/brand/google-g.svg")}
-                        style={StyleSheet.absoluteFill}
-                        contentFit="contain"
-                        accessible={false}
-                      />
-                    </View>
-                  }
-                />
-              </Link>
+              <Button
+                label="Continue with Google"
+                variant="secondary"
+                size="sm"
+                busy={signingIn}
+                onPress={continueWithGoogle}
+                leading={
+                  <View className="size-6 shrink-0">
+                    <Image
+                      source={require("@/assets/brand/google-g.svg")}
+                      style={StyleSheet.absoluteFill}
+                      contentFit="contain"
+                      accessible={false}
+                    />
+                  </View>
+                }
+              />
+              {signInError && <InlineAlert tone="error" message={signInError} />}
             </View>
           </View>
         </View>
